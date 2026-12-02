@@ -1,0 +1,19 @@
+name: Suggest a feature
+description: Tell us what would make Reelkeep more useful.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the workflow or problem you want to improve.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement
+      description: Describe how you would like it to work.
+    validations:
+      required: true

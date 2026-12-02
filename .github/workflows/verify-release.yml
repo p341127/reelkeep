@@ -1,0 +1,63 @@
+name: Verify public release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to verify, for example v0.3.1
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check anonymous downloads and checksums
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          RELEASE_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, urllib.request
+          tag = os.environ['RELEASE_TAG']
+          if not re.fullmatch(r'v\d+\.\d+\.\d+', tag):
+              raise SystemExit('Unexpected release tag.')
+          base = 'https://github.com/' + os.environ['RELEASE_REPOSITORY'] + '/releases/download/' + tag + '/'
+          def get(name):
+              return urllib.request.urlopen(base + name, timeout=120)
+          with get('SHA256SUMS.txt') as response:
+              lines = response.read().decode().splitlines()
+          hashes = {}
+          for line in lines:
+              match = re.fullmatch(r'([a-f0-9]{64})  ([A-Za-z0-9._-]+)', line)
+              if not match:
+                  raise SystemExit('Invalid checksum entry.')
+              expected, name = match.groups()
+              if name in hashes:
+                  raise SystemExit('Duplicate checksum entry.')
+              digest = hashlib.sha256()
+              with get(name) as response:
+                  while chunk := response.read(1024 * 1024):
+                      digest.update(chunk)
+              if digest.hexdigest() != expected:
+                  raise SystemExit('Checksum mismatch: ' + name)
+              hashes[name] = expected
+              print('Verified anonymous download:', name)
+          required = {'Reelkeep-win-Setup.exe', 'releases.win.json', 'assets.win.json', 'RELEASES', 'ThirdPartyNotices.zip', 'FFmpegSources.zip'}
+          if not required <= hashes.keys():
+              raise SystemExit('Required release assets are missing.')
+          with get('releases.win.json') as response:
+              feed = json.load(response)
+          full = [a for a in feed['Assets'] if a['Type'] == 'Full']
+          if len(full) != 1 or full[0]['PackageId'] != 'MediaDownloader.Desktop' or full[0]['Version'] != tag[1:]:
+              raise SystemExit('Update identity or version is incorrect.')
+          asset = full[0]
+          if hashes.get(asset['FileName']) != asset['SHA256'].lower():
+              raise SystemExit('Update package checksum does not match the public feed.')
+          with get('assets.win.json') as response:
+              manifest = json.load(response)
+          if any(a['RelativeFileName'] not in hashes for a in manifest):
+              raise SystemExit('Packaging manifest refers to an absent asset.')
+          PY

@@ -1,0 +1,48 @@
+name: Report a problem
+description: Help us reproduce a Reelkeep problem.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for helping test Reelkeep. This report is public. Remove private links, tokens, cookies, and personal file paths."
+  - type: input
+    id: version
+    attributes:
+      label: Reelkeep version
+      description: Shown at the bottom of Settings.
+      placeholder: "0.3.1"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and architecture
+      placeholder: "Windows 11, x64"
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website or service
+      description: A service name is enough. Do not include private or signed URLs.
+      placeholder: "YouTube, Instagram, a direct MP4 link…"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Paste a link…\n2. Choose…\n3. Select…"
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: What should have happened, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Error details or screenshots
+      description: Use Copy error on the download card if available. Review the content before sharing.

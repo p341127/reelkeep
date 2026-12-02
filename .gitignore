@@ -1,0 +1,4 @@
+*.exe
+*.nupkg
+*.zip
+release-staging/
