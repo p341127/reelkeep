@@ -1,0 +1,42 @@
+name: Publish verified Windows release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version with committed release-config, for example 0.3.1
+        required: true
+        type: string
+      installer_artifact_url:
+        description: Short-lived download URL for the approved public installer artifact ZIP
+        required: true
+        type: string
+      updater_artifact_url:
+        description: Short-lived download URL for the approved public updater artifact ZIP
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: public-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.publish.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Assemble and publish approved release files
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish-release.py
+  verify:
+    needs: publish
+    permissions:
+      contents: read
+    uses: ./.github/workflows/verify-release.yml
+    with:
+      tag: ${{ needs.publish.outputs.tag }}

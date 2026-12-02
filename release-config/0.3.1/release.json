@@ -1,0 +1,17 @@
+{
+  "version": "0.3.1",
+  "installer_artifact_sha256": "d0ad00ae4983f90d98750fe9432cce6c68f241dc7b95c1487c211deab1dc1b87",
+  "updater_artifact_sha256": "c0221e14f47a66f6892c2408ca86c8500bf4eb560e53479c6b25325b560d641f",
+  "source_archives": [
+    {
+      "name": "ffmpeg-945159fc5b.tar.gz",
+      "url": "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/945159fc5b",
+      "sha256": "4424f394c4601d54f20978086a4c7e9f908af3e9ef9639f10a6933cc00cfaaa9"
+    },
+    {
+      "name": "ffmpeg-build-recipes-c749f2e.tar.gz",
+      "url": "https://codeload.github.com/FFmpeg-Builds/FFmpeg-Builds/tar.gz/c749f2e6531ef8ff4b83c5babe7af739d5243aa6",
+      "sha256": "ab069bc6e1e6929c1693620ce5c1d183994b3695ddfecb2709af214833486f17"
+    }
+  ]
+}
