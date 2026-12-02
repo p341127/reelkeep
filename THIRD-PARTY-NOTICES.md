@@ -8,7 +8,7 @@ not modify the bundled yt-dlp, FFmpeg, FFprobe, or Deno executables.
 | :--- | :--- | :--- |
 | yt-dlp 2026.11.23 | Inspects and downloads media | [Release and source](https://github.com/yt-dlp/yt-dlp/releases/tag/2026.11.23). Its Windows bundle includes separately licensed dependencies; the complete upstream notices are included in the installer and notices archive. |
 | FFmpeg / FFprobe n8.1.3-1018-g945159fc5b | Merging, conversion, and media inspection | LGPL v3 shared build. [FFmpeg source](https://github.com/FFmpeg/FFmpeg/tree/945159fc5b) · [Binary build](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-11-30-12-45). |
-| Deno 2.9.8 | JavaScript support used by yt-dlp | [MIT and dependency notices](https://github.com/denoland/deno/tree/v2.9.8). `deno license` output is included in the installer and notices archive. |
+| Deno 2.9.8 | JavaScript support used by yt-dlp | [MIT and dependency notices](https://github.com/denoland/deno/tree/v2.9.8). `deno --license` output is included in the installer and notices archive. |
 | .NET runtime 10.0.15 | Application runtime | [MIT and third-party notices](https://github.com/dotnet/runtime). Runtime notices are included. |
 | Avalonia 12.2.1 | Desktop interface | [MIT](https://github.com/AvaloniaUI/Avalonia/tree/12.2.1). |
 | Velopack 1.2.161 | Installation and updates | [MIT](https://github.com/velopack/velopack). |
